@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class Grupo {
 	private String nombre;
 	private Alumno[] alumnos;
-	
+
 	/**
 	 * constructor*/
 	public Grupo(String nombre, int max) {
@@ -45,51 +45,49 @@ public class Grupo {
 		}
 		return null;
 	}
-	
-	public Grupo consultarAlumnosConTodoAprobado() {
-        Grupo aprobados = new Grupo("Aprobados de " + this.nombre, this.alumnos.length);
-        int contador = 0;
-		for (int i = 0; i < contador; i++) {
-            if (alumnos[i] != null && alumnos[i].todoAprovado()) {
-                aprobados.insertar(alumnos[i]);
-            }
-        }
-        return aprobados;
-    }
-	public Grupo consultarAlumnosMediaMayor5() {
-        Grupo buenos = new Grupo("Media > 5 de " + this.nombre, this.alumnos.length);
-        int contador = 0;
-		for (int i = 0; i < contador; i++) {
-            if (alumnos[i] != null && alumnos[i].obtenerMedia() > 5) {
-                buenos.insertar(alumnos[i]);
-            }
-        }
-        return buenos;
-    }
-	
-	public static Grupo grupoConMasSuspensos(Grupo grupo1, Grupo grupo2) {
-        int suspensos1 = grupo1.contarAlumnosConSuspensos();
-        int suspensos2 = grupo2.contarAlumnosConSuspensos();
 
-        if (suspensos1 > suspensos2) {
-            return grupo1;
-        } else if (suspensos2 > suspensos1) {
-            return grupo2;
-        } else {
-            return null; // empate
-        }
-    }
-	
+	public Grupo consultarAlumnosConTodoAprobado() {
+		Grupo aprobados = new Grupo("Aprobados de " + this.nombre, this.alumnos.length);
+		for (int i = 0; i < alumnos.length; i++) {
+			if (alumnos[i] != null && alumnos[i].todoAprovado()) {
+				aprobados.insertar(alumnos[i]);
+			}
+		}
+		return aprobados;
+	}
+	public Grupo consultarAlumnosMediaMayor5() {
+		Grupo buenos = new Grupo("Media > 5 de " + this.nombre, this.alumnos.length);
+		for (int i = 0; i < alumnos.length; i++) {
+			if (alumnos[i] != null && alumnos[i].obtenerMedia() > 5) {
+				buenos.insertar(alumnos[i]);
+			}
+		}
+		return buenos;
+	}
+
+	public static Grupo grupoConMasSuspensos(Grupo grupo1, Grupo grupo2) {
+		int suspensos1 = grupo1.contarAlumnosConSuspensos();
+		int suspensos2 = grupo2.contarAlumnosConSuspensos();
+
+		if (suspensos1 > suspensos2) {
+			return grupo1;
+		} else if (suspensos2 > suspensos1) {
+			return grupo2;
+		} else {
+			return null; // empate
+		}
+	}
+
 	private int contarAlumnosConSuspensos() {
-        int contadorSuspensos = 0;
-        int contador = 0;
-		for (int i = 0; i < contador; i++) {
-            if (alumnos[i] != null && !alumnos[i].todoAprovado()) {
-                contadorSuspensos++;
-            }
-        }
-        return contadorSuspensos;
-    }
+		int contadorSuspensos = 0;
+		for (int i = 0; i < alumnos.length; i++) {
+			if (alumnos[i] != null && !alumnos[i].todoAprovado()) {
+				contadorSuspensos++;
+			}
+		}
+		return contadorSuspensos;
+	}
+
 	
 	/**
 	 * @return the nombre
@@ -123,5 +121,5 @@ public class Grupo {
 	public String toString() {
 		return "Grupo [nombre=" + nombre + ", alumnos=" + Arrays.toString(alumnos) + "]";
 	}
-	
+
 }
