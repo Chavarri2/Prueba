@@ -5,7 +5,7 @@ import java.util.Scanner;
 /**
  * @author Carlos Abraham Chavarri Valera
  * @version 1.0
- * @since 30/11/2026
+ * @since 12/12/2026
  * Cuadrante de Calificaciones del Módulo. Crea un sistema para gestionar las notas de 6
  * alumnos en 4 módulos distintos (Programación, Bases de Datos, Lenguajes de Marcas y
  * Entornos) usando una matriz de double[6][4]. El menú debe permitir:
