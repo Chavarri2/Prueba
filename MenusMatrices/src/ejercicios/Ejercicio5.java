@@ -16,16 +16,50 @@ import java.util.Scanner;
  * 4. Rendirse y mostrar la ubicación de todos los barcos.
  */
 public class Ejercicio5 {
-
+	//Creamos objeto de la clase Scanner
+	static Scanner teclado=new Scanner(System.in);
 	public static void main(String[] args) {
-		//Creamos objeto de la clase Scanner
-		Scanner teclado=new Scanner(System.in);
 		//Declaramos variables
 		char[][] tablero=new char[6][6];
 		
 		//Cerramos objeto de la clase Scanner
 		teclado.close();
 	}
+	
+	//Metodo para jugar partida
+	public static void jugarPartida(char[][] tablero) {
+		
+	}
+	
+	//Metodo para realizar disparo
+	public static boolean disparo(char[][] tablero, int[] posicion) {
+		if(tablero[posicion[0]][posicion[1]]=='~') {
+			
+			return true;
+		}
+		return false;
+	}
+	
+	//Metodo para mostrar menu y elegir opcion
+	public static int elegirOpcion() {
+		int opcion;
+		System.out.println("Introduce una opcion\n"
+				+ "1. Ver tablero\n"
+				+ "2. Realizar disparo\n"
+				+ "3. Usar sonar\n"
+				+ "4 rendirse y mostrar la ubicacion de todos los barcos");
+		opcion=teclado.nextInt();
+		return opcion;
+	}
+	
+	//Metodo para elegir las posiciones de los barcos
+	public static int[] posicionBarcos(char[][] tablero) {
+		int[] posicion= new int[2];
+		posicion[0]=(int)(Math.random()*tablero.length);
+		posicion[1]=(int)(Math.random()*tablero[0].length);
+		return posicion;
+	}
+	
 	//Metodo para visualizar el tablero
 	public static void mostrarTablero(char[][] tablero) {
 		for (int i = 0; i < tablero.length; i++) {
