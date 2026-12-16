@@ -9,7 +9,7 @@ public class Jugador {
 	//Constantes
 	private final static int ELO_INICIAL = 1200;
 	private final static int ELO_MINIMO = 100;
-	//private final static int PUNTOS_PARTIDA = 10;
+	private final static int PUNTOS_PARTIDA = 10;
 
 	//Atributos
 	private static int totalJugadores=0;
@@ -59,9 +59,14 @@ public class Jugador {
 		resultado=resultado.toUpperCase();
 		if(resultado.equals("G")) {
 			this.partidasGanadas++;
+			this.elo+=PUNTOS_PARTIDA;
 			return true;
 		}else if(resultado.equals("P")) {
 			this.partidasPerdidas++;
+			elo-=PUNTOS_PARTIDA;
+			if(elo<ELO_MINIMO) {
+				elo=ELO_MINIMO;
+			}
 			return true;
 		}else if(resultado.equals("T")){
 			this.tablas++;
@@ -86,10 +91,10 @@ public class Jugador {
 	//toString
 	@Override
 	public String toString() {
-		return "Jugador "+nombre+" (ELO "+elo+")\n"
-				+"Partidas Ganadas: "+ partidasGanadas
-				+"\nPartidas Perdidas: "+ partidasPerdidas
-				+"\nPartidas en Tablas: "+ tablas;
+		return "Jugador "+nombre+" (ELO "+elo+") - "
+				+"G: "+ partidasGanadas
+				+" P: "+ partidasPerdidas
+				+" T: "+ tablas;
 	}
 	
 }

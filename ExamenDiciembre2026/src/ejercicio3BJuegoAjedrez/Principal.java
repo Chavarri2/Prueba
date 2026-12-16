@@ -19,7 +19,7 @@ public class Principal {
 		Jugador jugador2;
 		String nombre1, nombre2;
 		int elo;
-		
+
 		//Salida y entrada de datos
 		System.out.println("Introduce el nombre del primer jugador");
 		nombre1=teclado.nextLine();
@@ -28,47 +28,57 @@ public class Principal {
 		System.out.println("Introduce el ELO del jugador 2");
 		elo=teclado.nextInt();
 		teclado.nextLine();
-		
+
 		//Inicializamos jugador1 y jugador2
 		jugador1=new Jugador(nombre1);
 		jugador2=new Jugador(nombre2, elo);
-		
+
 		//Jugamos partidas
 		jugar(jugador1, jugador2);
-		
+
 		//Mostramos estadísticas
 		mostrarStadisticasGenerales(jugador1, jugador2);
-		
+
 		//Cerramos objeto de la clase Scanner
 		teclado.close();
 	}
-	
+
 	//Metodo para Jugar partidas
 	public static void jugar(Jugador jugador1, Jugador jugador2) {
 		for (int i = 0; i < NUMPARTIDAS; i++) {
+			System.out.printf("--- Partida %d ---\n",(i+1));
 			System.out.println("Introduzca el resultado (G/P/T) de " + jugador1.getNombre());
-			String resultado1=teclado.nextLine();
-			System.out.println("Introduzca el resultado (G/P/T) de " + jugador2.getNombre());
-			String resultado2=teclado.nextLine();
-			boolean valido1= resultado1.toUpperCase().matches("[GPT]");
-			boolean valido2= resultado2.toUpperCase().matches("[GPT]");
-			if(valido1&&valido2) {
-				jugador1.registrarResultado(resultado1);
-				jugador2.registrarResultado(resultado2);
-				System.out.println("Resultado guardado de manera exitosa");
-			}else {
-				System.out.println("Error: Los resultados introducidos no son validos intente de nuevo");
-				i--;
-			}
+			String resultado=teclado.nextLine().toUpperCase();
+			i+=Registrar(resultado, jugador1, jugador2);
 		}
 	}
-	
+
+	private static int Registrar(String resultado, Jugador jugador1, Jugador jugador2) {
+		if(resultado.equals("G")) {
+			jugador1.registrarResultado("G");
+			jugador2.registrarResultado("P");
+			System.out.println("Resultado guardado de manera exitosa");
+		}else if(resultado.equals("P")) {
+			jugador1.registrarResultado("P");
+			jugador2.registrarResultado("G");
+			System.out.println("Resultado guardado de manera exitosa");
+		}else if(resultado.equals("T")){
+			jugador1.registrarResultado("T");
+			jugador2.registrarResultado("T");
+			System.out.println("Resultado guardado de manera exitosa");
+		}else {
+			System.out.println("Error: Los resultados introducidos no son validos intente de nuevo");
+			return -1;
+		}
+		return 0;
+	}
+
 	public static void mostrarStadisticasGenerales(Jugador jugador1, Jugador jugador2) {
-		System.out.println("Clasificacion:\n");
+		System.out.println("\nClasificacion:\n");
 		System.out.println(jugador1);
-		System.out.println("Victorias de "+jugador1.getNombre()+": "+jugador1.porcentajeVictorias()+"%");
+		System.out.printf("Victorias de %s: %.2f%%\n\n", jugador1.getNombre(), jugador1.porcentajeVictorias());
 		System.out.println(jugador2);
-		System.out.println("Victorias de "+jugador2.getNombre()+": "+jugador2.porcentajeVictorias()+"%");
+		System.out.printf("Victorias de %s: %.2f%%\n\n", jugador2.getNombre(), jugador2.porcentajeVictorias());
 		System.out.println("El jugador con mejor elo es: "+Jugador.mejorElo(jugador1, jugador2).getNombre());
 		System.out.println("Total de jugadores: "+Jugador.getTotalJugadores());
 	}
