@@ -23,6 +23,8 @@ public class Ejercicio5 {
 		char[][] tablero=new char[6][6];
 		//Llamamos al metodo rellenar tablero
 		rellenarTablero(tablero);
+		//LLamamos al metodo jugar partida
+		jugarPartida(tablero);
 		//Salida de datos
 		System.out.println("Fin de la partida");
 		//Cerramos objeto de la clase Scanner
@@ -45,10 +47,11 @@ public class Ejercicio5 {
 
 		do {
 			opcion=elegirOpcion();
-
+			System.out.println("Tienes "+(INTENTOSMAX-intentos)+" numero/s de intentos");
 			switch (opcion) {
 			case 1:
 				mostrarTableroVisible(tablero);
+				intentos--;
 				break;
 			case 2:
 				System.out.println("Introduce una fila");
@@ -62,9 +65,17 @@ public class Ejercicio5 {
 				}
 				break;
 			case 3:
-				if(usarSonar){
-					
+				int[] posicion=new int[2];
+				System.out.println("Introduce la posicion en la fila ");
+				posicion[0]=teclado.nextInt();
+				System.out.println("Introduce la posicion en la columna ");
+				posicion[1]=teclado.nextInt();
+				if(usarSonar&& posicion[0]>=0 && posicion[0]<tablero.length &&
+						posicion[1]>=0 && posicion[1]<tablero.length){
+					System.out.println("Hay "+sonar(posicion, posicionBarco1, posicionBarco2, posicionBarco3, posicionBarco4)+" barcos cerca");
+					usarSonar=false;
 				}else {
+					System.out.println("El sonar ya habia sido usado previamente");
 					intentos--;
 				}
 				break;
@@ -74,6 +85,7 @@ public class Ejercicio5 {
 				break;
 			default:
 				System.out.println("Error: opcion invalida");
+				intentos--;
 				break;
 			}
 			intentos++;
@@ -82,28 +94,29 @@ public class Ejercicio5 {
 	}
 
 	//Metodo sonar que detecta si hay algun barco alrededor
-	public static int sonar(char[][] tablero, int[] posicion, int[] barco1, int[] barco2, int[] barco3, int[] barco4) {
-		int recorridoMaximo=3;
-		int contador=0, recorrerFila=posicion[0], recorrerColumna=posicion[1];
-		if(posicion[0]==0 && posicion[1]=0) {
-			
-		}else if() {
-			
-		}else if() {
-			
-		}else if() {
-			
-		}else {
-			
-		}
-		
-		for (int i = recorrerFila; i < recorrerFila+recorridoMaximo; i++) {
-			for (int j = recorrerFila; j < recorrerColumna+recorridoMaximo; j++) {
-				tablero[0][1]=' ';
-			}
-		}
+	public static int sonar(int[] posicion, int[] barco1, int[] barco2, int[] barco3, int[] barco4) {
+		//Constantes, la primera constante RECORRIDOMAXIMO sirve para indicar cuantas casillas se va a recorrer
+		//Mientras que las otras dos guardan la posicion de fila y columna desde las que se va a empezar a recorrer (le he colocado -1 para que en vez de empezar
+		//Por ejemplo en 6 empiencen las dos en 5)
+		final int RECORRIDOMAXIMO=3, RECORRERFILA=posicion[0]-1, RECORRERCOLUMNA=posicion[1]-1;
+		//Declaramos e inicializamos variable en el que se guardara cuantos barcos hay al rededor
+		int contador=0;
+		//For para recorrer la fila -1
+		for (int i = RECORRERFILA; i < RECORRERFILA+RECORRIDOMAXIMO; i++) {
+			//For para recorrer la columna -1
+			for (int j = RECORRERCOLUMNA; j < RECORRERCOLUMNA+RECORRIDOMAXIMO; j++) {
+				//Si en i y j coinciden con la posicion exacta de un barco el contador suma
+				if(barco1[0]==i && barco1[1]==j || barco2[0]==i && barco2[1]==j ||
+						barco3[0]==i && barco3[1]==j || barco4[0]==i && barco4[1]==j) {
+					//Aumentamos el contador
+					contador++;
+				}//Fin del if
+
+			}//Fin del bucle interno
+		}//Fin del bucle externo
+		//Devolvemos el contador
 		return contador;
-	}
+	}//Fin de metodo
 
 	//Metodo para asignar un disparo a una posicion
 	public static void asignarDisparo(char[][] tablero, int[] posicionElegida, int[] barco1,int[] barco2, int[] barco3, int[] barco4) {
